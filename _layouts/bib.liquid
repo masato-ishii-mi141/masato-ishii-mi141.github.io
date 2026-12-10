@@ -2,7 +2,8 @@
 ---
 {%- comment -%}
   Local override of al_folio_core's _layouts/bib.liquid (al_folio_core 1.0.15).
-  Change: an entry may set `openreview` (a full URL) to show an "OpenReview" button after "arXiv".
+  Changes: (1) an entry may set `openreview` (a full URL) to show an "OpenReview" button after "arXiv".
+  (2) an `html` entry with a full URL is labelled "Paper" instead of "HTML".
 {%- endcomment -%}
 <div class="row">
   {% if site.enable_publication_thumbnails %}
@@ -234,7 +235,7 @@
       {% endif %}
       {% if entry.html %}
         {% if entry.html contains '://' %}
-          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
+          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">Paper</a>
         {% else %}
           <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
         {% endif %}
